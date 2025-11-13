@@ -1,0 +1,11 @@
+<h1>Liste des livres</h1>
+
+<ul>
+    {% for livre in livres %}
+        <li>ID : {{ livre.id|e }}</li>
+        <li>Titre : {{ livre.titre|e }}</li>
+        <li>Auteur : {{ livre.auteur|e }}</li>
+        <li>Disponibilité : {{ livre.disponible|e }}</li>
+        <li>Nombre d'exemplaires : {{ livre.nombre_exemplaires|e }}</li>
+    {% endfor %}
+</ul>
