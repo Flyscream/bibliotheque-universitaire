@@ -1,24 +1,3 @@
-{% extends 'base.html.twig' %}
-
-{% block title %}Catalogue de la bibliothèque{% endblock %}
-
-{% block body %}
-    <h1>Catalogue de la bibliothèque</h1>
-
-    {% if livres is defined %}
-        <ul>
-            {% for livre in livres %}
-                <li>
-                    <strong>{{ livre.titre }}</strong> par {{ livre.auteur }}<br>
-                    Genre : {{ livre.genre }}<br>
-                    Année : {{ livre.annee_publication }}<br>
-                    Disponible : {{ livre.disponible ? 'Oui' : 'Non' }}<br>
-                    Résumé : {{ livre.resume }}<br>
-                    <hr>
-                </li>
-            {% endfor %}
-        </ul>
-    {% else %}
-        <p>Aucun livre à afficher.</p>
-    {% endif %}
-{% endblock %}
+<p>{{nom}}</p>
+<p>{{horaire}}</P>
+<p>{{nb}}</p>
