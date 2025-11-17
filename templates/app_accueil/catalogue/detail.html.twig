@@ -1,0 +1,17 @@
+{# templates/app_accueil/catalogue/detail.html.twig #}
+<h1>{{ livre.titre }}</h1>
+
+<p><strong>Auteur :</strong> {{ livre.auteur }}</p>
+<p><strong>ISBN :</strong> {{ livre.isbn }}</p>
+<p><strong>Genre :</strong> {{ livre.genre }}</p>
+<p><strong>Année :</strong> {{ livre.annee_publication }}</p>
+<p><strong>Pages :</strong> {{ livre.nombre_pages }}</p>
+<p><strong>Résumé :</strong> {{ livre.resume }}</p>
+<p><strong>Disponibilité :</strong> {{ livre.disponible ? 'Disponible' : 'Emprunté' }}</p>
+<p><strong>Exemplaires :</strong> {{ livre.nombre_exemplaires }}</p>
+<p><strong>Éditeur :</strong> {{ livre.editeur }}</p>
+<p><strong>Cote :</strong> {{ livre.cote }}</p>
+
+<nav>
+    <a href="{{ path('app_catalogue_liste') }}">Retour au catalogue</a>
+</nav>

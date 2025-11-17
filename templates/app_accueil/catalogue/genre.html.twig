@@ -1,0 +1,20 @@
+{# templates/app_accueil/catalogue/genre.html.twig #}
+<h1>Livres du genre : {{ genre }}</h1>
+
+{% if livres is empty %}
+    <p>Aucun livre trouvé pour ce genre.</p>
+{% else %}
+    <ul>
+        {% for livre in livres %}
+            <li>
+                <strong>{{ livre.titre }}</strong> par {{ livre.auteur }}<br>
+                Disponibilité : {{ livre.disponible ? 'Disponible' : 'Emprunté' }}<br>
+                <a href="{{ path('app_livre_detail', { id: livre.id }) }}">Voir détails</a>
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+<nav>
+    <a href="{{ path('app_catalogue_liste') }}">Retour au catalogue</a>
+</nav>

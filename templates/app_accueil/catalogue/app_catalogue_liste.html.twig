@@ -1,0 +1,21 @@
+{# templates/app_accueil/catalogue/app_catalogue_liste.html.twig #}
+<h1>Catalogue des livres</h1>
+
+<ul>
+    {% for livre in livres %}
+        <li>
+            <strong>{{ livre.titre }}</strong> par {{ livre.auteur }}<br>
+            Disponibilité : {{ livre.disponible ? 'Disponible' : 'Emprunté' }}<br>
+            Exemplaires : {{ livre.nombre_exemplaires }}<br>
+            <a href="{{ path('app_livre_detail', { id: livre.id }) }}">Voir détails</a>
+        </li>
+    {% endfor %}
+</ul>
+
+<nav>
+    <a href="{{ path('app_catalogue_genre', { genre: 'informatique' }) }}">Informatique</a> |
+    <a href="{{ path('app_catalogue_genre', { genre: 'litterature' }) }}">Littérature</a> |
+    <a href="{{ path('app_catalogue_genre', { genre: 'sciences' }) }}">Sciences</a> |
+    <a href="{{ path('app_catalogue_genre', { genre: 'histoire' }) }}">Histoire</a> |
+    <a href="{{ path('app_statistiques') }}">Statistiques</a>
+</nav>
